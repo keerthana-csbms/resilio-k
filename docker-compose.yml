@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: resilio-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: resilio
+    ports:
+      - "5432:5432"
+    volumes:
+      - resilio_pgdata:/var/lib/postgresql/data
+      - ./database/01_init_postgis.sql:/docker-entrypoint-initdb.d/01_init_postgis.sql:ro
+      - ./database/02_seed_zones_shelters.sql:/docker-entrypoint-initdb.d/02_seed_zones_shelters.sql:ro
+      - ./database/03_spatial_queries.sql:/docker-entrypoint-initdb.d/03_spatial_queries.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d resilio"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  resilio_pgdata:

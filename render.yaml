@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: resilio
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: AUTO_INIT_DB
+        value: "true"
+      - key: DATABASE_URL        # paste from Neon
+        sync: false
+      - key: RESEND_API_KEY      # paste from Resend
+        sync: false
+      - key: EMAIL_FROM
+        value: "RESILIO Alerts <onboarding@resend.dev>"
+      - key: ADMIN_PASSWORD      # you choose (8+ chars)
+        sync: false
+      - key: ADMIN_ACCESS_CODE   # you choose (exactly 6 digits)
+        sync: false
