@@ -4,10 +4,12 @@ import { useLiveSocket } from '../shared/useLiveSocket';
 import FloodMap from '../shared/FloodMap';
 import RbacManagementTab from './RbacManagementTab';
 import AuditLogTab from './AuditLogTab';
+import ReportsTab from './ReportsTab';
 import {
   AlertTriangle,
   BellRing,
   Building2,
+  Camera,
   CheckCircle2,
   Clock,
   CloudRain,
@@ -315,6 +317,16 @@ export default function AdminDashboard() {
             <ScrollText className="w-3.5 h-3.5" />
             <span>Dispatches &amp; Audit Logs</span>
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('reports')}
+            className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 ${
+              activeTab === 'reports' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <Camera className="w-3.5 h-3.5" />
+            <span>Citizen Reports</span>
+          </button>
         </div>
 
         {/* Live Telemetry Pill & Sign Out */}
@@ -345,6 +357,7 @@ export default function AdminDashboard() {
           { id: 'map', label: 'AI Map & Alerts' },
           { id: 'rbac', label: 'Subscribers' },
           { id: 'audit', label: 'Dispatches & Audit' },
+          { id: 'reports', label: 'Citizen Reports' },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -687,6 +700,8 @@ export default function AdminDashboard() {
       {/* 5. TAB 3: ZONE ALERT DISPATCHES & IMMUTABLE AUDIT LOGS */}
       {/* ==================================================================== */}
       {activeTab === 'audit' && <AuditLogTab />}
+
+      {activeTab === 'reports' && <ReportsTab />}
     </div>
   );
 }

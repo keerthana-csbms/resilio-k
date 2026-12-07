@@ -2,8 +2,10 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useAuth } from '../shared/AuthContext';
 import { useLiveSocket } from '../shared/useLiveSocket';
 import FloodMap from '../shared/FloodMap';
+import IncidentReportCapture from './IncidentReportCapture';
 import {
   AlertTriangle,
+  Camera,
   ArrowLeft,
   BellRing,
   Building2,
@@ -155,6 +157,7 @@ export default function CitizenDashboard() {
 
   // 'overview' (Current Weather + Admin-Approved AI Predictions) | 'map' (Nearby Shelter + Navigation + Zone Highlights)
   const [activeView, setActiveView] = useState('overview');
+  const [showIncidentReport, setShowIncidentReport] = useState(false);
 
   const [mapState, setMapState] = useState({ flood_zones: [], shelters: [], recent_alerts: [] });
   const [nearestShelters, setNearestShelters] = useState([]);
@@ -652,6 +655,15 @@ export default function CitizenDashboard() {
 
           <button
             type="button"
+            onClick={() => setShowIncidentReport(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors"
+          >
+            <Camera className="w-3.5 h-3.5" />
+            <span>Report Incident</span>
+          </button>
+
+          <button
+            type="button"
             onClick={locateMe}
             disabled={locating}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-bold shadow-sm transition-colors disabled:opacity-60"
@@ -712,6 +724,10 @@ export default function CitizenDashboard() {
           )}
         </div>
       </header>
+
+      {showIncidentReport && (
+        <IncidentReportCapture onClose={() => setShowIncidentReport(false)} />
+      )}
 
       {/* Geolocation Status / Error Banner */}
       {geoStatus.message && (
