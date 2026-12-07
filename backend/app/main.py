@@ -16,7 +16,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app import __version__
 from app.config import settings
-from app.routers import auth, map_admin
+from app.routers import auth, map_admin, reports
 from app.weather_ai import flood_predictor
 from app.weather_worker import run_weather_polling_worker
 from app.ws_manager import ws_manager
@@ -139,6 +139,7 @@ async def global_exception_handler(request: Request, exc: Exception):
 # ==============================================================================
 app.include_router(auth.router, prefix=settings.API_V1_PREFIX)
 app.include_router(map_admin.router, prefix=settings.API_V1_PREFIX)
+app.include_router(reports.router, prefix=settings.API_V1_PREFIX)
 
 
 # ==============================================================================

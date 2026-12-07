@@ -78,3 +78,7 @@ Connection endpoint: `ws://localhost:8000/ws/live?token=<jwt>`
      }
    }
    ```
+
+## Incident photo reports
+- `POST /api/v1/reports` (citizen JWT, multipart: `photo`, `category`, `description`, `latitude`, `longitude`, `accuracy_m`)
+- `GET /api/v1/reports` (admin) list; `GET /api/v1/reports/{id}/photo` (admin or owner); `PATCH /api/v1/reports/{id}/status` (admin)

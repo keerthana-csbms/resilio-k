@@ -182,3 +182,25 @@ class CitizenSosResponse(BaseModel):
     lng: Optional[float] = None
     timestamp: datetime
     message: str
+
+
+# ==============================================================================
+# INCIDENT REPORTS
+# ==============================================================================
+
+class IncidentReportOut(BaseModel):
+    id: uuid.UUID
+    category: str
+    description: str
+    photo_url: str
+    latitude: float
+    longitude: float
+    accuracy_m: float
+    status: str
+    created_at: datetime
+    message: str = ""
+    reporter: Optional[str] = None
+
+
+class IncidentStatusUpdate(BaseModel):
+    status: str = Field(..., pattern=r"^(PENDING|VERIFIED|REJECTED|RESOLVED)$")

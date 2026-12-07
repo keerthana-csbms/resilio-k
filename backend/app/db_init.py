@@ -45,6 +45,11 @@ async def init_database() -> None:
         else:
             logger.info("Database already initialised.")
 
+        # Idempotent add-on migrations run on every start (safe to repeat).
+        migration = SQL_DIR / "04_incident_reports.sql"
+        if migration.exists():
+            await conn.execute(migration.read_text(encoding="utf-8"))
+
         if settings.ADMIN_PASSWORD:
             hashed = get_password_hash(settings.ADMIN_PASSWORD)
             await conn.execute(

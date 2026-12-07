@@ -40,3 +40,9 @@ Create a new GitHub repo, upload everything in this folder (drag and drop the fi
 - Free Render sleeps after 15 min of no visits; the first visit then takes ~30-50 seconds. Before a demo, open the site once to wake it. (A free monitor like UptimeRobot pinging `/health` every 5 min keeps it awake.)
 - Everyone sharing one admin login means the audit log can't tell admins apart. Fine for a demo; for real use, give each person their own badge.
 - If sign-in emails fail: Render > Logs. A "403" from Resend almost always means you are emailing an address other than your Resend account email (see step 2).
+
+## Camera / incident reports
+- Signed-in citizens tap **Report Incident**, take a photo, allow location, pick a category and submit. The GPS coordinates, accuracy and time are stamped visibly on the bottom of the photo itself.
+- Admins see everything under the **Citizen Reports** tab, with the photo, the map location, and Verify / Reject / Resolve buttons.
+- Photos are stored in your Neon database (max 8 MB each), so they survive restarts. Neon's free plan has 0.5 GB, roughly 150+ phone photos.
+- The camera needs https, which Render provides automatically.

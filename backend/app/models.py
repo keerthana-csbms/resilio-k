@@ -12,6 +12,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Integer,
+    LargeBinary,
     String,
     Text,
     func,
@@ -179,3 +180,26 @@ class AuditLog(Base):
 
     # Relationships
     actor = relationship("User", back_populates="audit_actions")
+
+
+class IncidentReport(Base):
+    """Citizen-submitted disaster observation. The photo itself is stored in the database."""
+
+    __tablename__ = "incident_reports"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    category = Column(String(80), nullable=False)
+    description = Column(String(500), nullable=False, default="")
+    image_data = Column(LargeBinary, nullable=False)
+    image_content_type = Column(String(50), nullable=False)
+    image_size_bytes = Column(Integer, nullable=False)
+    location = Column(Geometry("POINT", srid=4326), nullable=False)
+    accuracy_m = Column(Float, nullable=False)
+    status = Column(String(20), nullable=False, default="PENDING", index=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
